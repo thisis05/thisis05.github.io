@@ -3,29 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
-    name="description"
-    content="Personal academic homepage for Yeongho Kim. Research, publications, experience, education, and contact information."
-  />
+  <meta name="description" content="Yeongho Kim, M.S. student at KAIST AI. Research in graph mining, dataset distillation, and multimodal learning." />
   <title>Yeongho Kim</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
 </head>
-
-<body>
+<body id="home">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Go to homepage">Yeongho Kim</a>
-
-      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
+    <nav class="navigation wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">Yeongho Kim</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden>Menu</button>
       <div class="nav-links" id="nav-links">
         <a href="#about">About</a>
+        <a href="#news">News</a>
         <a href="#research">Research</a>
         <a href="#publications">Publications</a>
         <a href="#education">Education</a>
@@ -35,219 +27,204 @@
     </nav>
   </header>
 
-  <main id="main" class="container page-layout">
-    <aside id="home" class="profile-card" aria-label="Profile summary">
-      <div class="profile-photo-wrap">
-        <img
-          class="profile-photo"
-          src="assets/profile.jpg"
-          alt="Profile photo of Yeongho Kim"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
-        />
-        <div class="photo-fallback" aria-hidden="true">YK</div>
+  <main id="main">
+    <div class="wrap introduction">
+      <div class="profile">
+        <img class="profile-photo" src="assets/profile.jpg" alt="Yeongho Kim" width="112" height="112" />
+        <div class="profile-info">
+          <h1 id="profile-name">Yeongho Kim</h1>
+          <p class="profile-affiliation">M.S. student at KAIST AI</p>
+          <a class="profile-email" href="mailto:yeongho@kaist.ac.kr">yeongho@kaist.ac.kr</a>
+        </div>
+        <div class="profile-links" role="group" aria-label="Profile links">
+          <a href="assets/YeonghoKim_CV.pdf" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            CV
+          </a>
+          <a href="https://www.linkedin.com/in/yeongho-kim-0b16a7314/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3 7h2v7H7zm1-3.4a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM11 10h2v1a2.6 2.6 0 0 1 4.6 1.8V17h-2v-3.8c0-.9-.4-1.4-1.1-1.4-.8 0-1.5.6-1.5 1.6V17h-2z" />
+            </svg>
+            LinkedIn
+          </a>
+          <a href="https://scholar.google.com/citations?user=4h6r_rEAAAAJ&amp;hl=ko" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3 1.8 10.2 12 17.4l10.2-7.2L12 3zm0 16.2-6.6-4.6v2.2L12 21l6.6-4.2v-2.2L12 19.2z" />
+            </svg>
+            Google Scholar
+          </a>
+          <a href="https://github.com/thisis05" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.36 6.84 9.72.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.1-1.5-1.1-1.5-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.99c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.05 10.05 0 0 0 22 12.26C22 6.58 17.52 2 12 2z" />
+            </svg>
+            GitHub
+          </a>
+        </div>
       </div>
 
-      <h1>Yeongho Kim</h1>
-      <p class="role">M.S. Student, KAIST AI</p>
-      <p class="affiliation">Data Mining Lab, KAIST AI</p>
-
-      <div class="profile-meta">
-        <p>Seoul, Republic of Korea</p>
-        <p>yeongho@kaist.ac.kr</p>
-      </div>
-
-      <div class="profile-links icon-links" aria-label="Profile links">
-        <a
-          class="icon-link"
-          href="assets/YeonghoKim_CV.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Open CV PDF"
-          title="CV"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 2h8l4 4v16H6V2zm7 1.5V7h3.5L13 3.5zM8 10v1.5h8V10H8zm0 3v1.5h8V13H8zm0 3v1.5h5V16H8z"/>
-          </svg>
-        </a>
-
-        <a class="icon-link" href="https://scholar.google.com/citations?user=4h6r_rEAAAAJ&hl=ko" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3 1.8 10.2 12 17.4l10.2-7.2L12 3zm0 16.2L5.4 14.6v2.2L12 21l6.6-4.2v-2.2L12 19.2z"/>
-          </svg>
-        </a>
-
-        <a class="icon-link" href="https://github.com/thisis05" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.36 6.84 9.72.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.1-1.5-1.1-1.5-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.99c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.05 10.05 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/>
-          </svg>
-        </a>
-
-        <a class="icon-link" href="https://www.linkedin.com/in/yeongho-kim-0b16a7314/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9.5h4v11H3v-11zm6 0h3.8v1.5h.05c.53-1 1.82-1.75 3.75-1.75 4 0 4.74 2.63 4.74 6.05v5.2h-4v-4.6c0-1.1-.02-2.5-1.53-2.5-1.53 0-1.76 1.2-1.76 2.42v4.68H10v-11z"/>
-          </svg>
-        </a>
-      </div>
-    </aside>
-
-    <div class="content">
-      <section id="about" class="section hero-section">
-        <div class="about-heading">
-          <h2>About Me</h2>
-        </div>
-
-        <p class="about-lead">
-          I am an M.S. student at
-          <a href="https://gsai.kaist.ac.kr" target="_blank" rel="noopener noreferrer">KAIST AI</a>,
-          advised by
-          <a href="https://kijungs.github.io/" target="_blank" rel="noopener noreferrer">Prof. Kijung Shin</a>
-          at the
-          <a href="https://sites.google.com/view/kaistdata/team?authuser=0" target="_blank" rel="noopener noreferrer">Data Mining Lab</a>.
-          My research focuses on graph mining and graph machine learning, and I am currently
-          exploring multimodal reasoning, multimodal learning and dataset distillation for structured data.
-        </p>
-      </section>
-
-      <section id="research" class="section">
-        <div class="about-heading">
-          <h2>Research Interests</h2>
-        </div>
-      
-        <div class="research-card-grid">
-          <article class="research-card research-card-blue">
-            <h3>Graph Mining / Learning</h3>
-      
-            <p>
-              Structural pattern mining and representation learning for various graph-structured data.
-            </p>
-      
-      
-            <div class="paper-refs research-paper-refs" aria-label="Related papers">
-              <a class="paper-ref" href="#pub-C1">C1</a>
-              <a class="paper-ref" href="#pub-J1">J1</a>
-            </div>
-          </article>
-      
-          <article class="research-card research-card-green">
-            <h3>Dataset Distillation</h3>
-      
-            <p>
-              Developing effective and efficient dataset distillation frameworks for structured data.
-            </p>
-            
-            <div class="paper-refs research-paper-refs" aria-label="Related papers">
-              <a class="paper-ref" href="#pub-C2">C2</a>
-              <a class="paper-ref" href="#pub-C4">C4</a>
-            </div>
-          </article>
-      
-          <article class="research-card research-card-pink">
-            <h3>Multimodal Learning / Reasoning</h3>
-      
-            <p>
-              Exploring multimodal reasoning and learning for real-world applications.
-            </p>
-    
-            <div class="paper-refs research-paper-refs" aria-label="Related papers">
-              <a class="paper-ref" href="#pub-C3">C3</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="publications" class="section">
-        <div class="about-heading">
-          <h2>Publications</h2>
-        </div>
-
-        <div class="pub-toolbar" aria-label="Publication filters">
-          <button class="filter-btn active" type="button" data-filter="all">All</button>
-          <button class="filter-btn" type="button" data-filter="conference">Conference</button>
-          <button class="filter-btn" type="button" data-filter="workshop">Workshop</button>
-          <button class="filter-btn" type="button" data-filter="journal">Journal</button>
-          <button class="filter-btn" type="button" data-filter="preprint">Preprint</button>
-        </div>
-
-        <div id="publication-list" class="publication-list" aria-live="polite"></div>
-      </section>
-
-      <section id="education" class="section">
-        <div class="about-heading">
-          <h2>Education</h2>
-        </div>
-
-        <div class="timeline">
-          <article class="timeline-item">
-            <div class="timeline-date">2025.02 - Present</div>
-            <div>
-              <h3>M.S. in Artificial Intelligence</h3>
-              <p>
-                <a href="https://gsai.kaist.ac.kr" target="_blank" rel="noopener noreferrer">KAIST AI</a>
-              </p>
-              <p>Seoul, Republic of Korea.</p>
-            </div>
-          </article>
-
-          <article class="timeline-item">
-            <div class="timeline-date">2019.03 - 2025.02</div>
-            <div>
-              <h3>B.A. in Economics and B.S. in Computer Science</h3>
-              <p>Yonsei University.</p>
-              <p>Seoul, Republic of Korea.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="experience" class="section">
-        <div class="about-heading">
-          <h2>Experience</h2>
-        </div>
-
-        <div class="timeline">
-          <article class="timeline-item">
-            <div class="timeline-date">2024.01 - 2024.12</div>
-            <div>
-              <h3>Research Intern</h3>
-              <p>
-                <a href="https://sites.google.com/view/kaistdata/team?authuser=0" target="_blank" rel="noopener noreferrer">Data Mining Lab</a>,
-                KAIST AI.
-              </p>
-              <p>Seoul, Republic of Korea.</p>
-            </div>
-          </article>
-
-          <article class="timeline-item">
-            <div class="timeline-date">2023.03 - 2023.09</div>
-            <div>
-              <h3>Medical Statistics Analyst</h3>
-              <p>
-                <a href="https://www.zarathu.com/" target="_blank" rel="noopener noreferrer">Zarathu Co., Ltd.</a>
-              </p>
-              <p>Seoul, Republic of Korea.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="contact" class="section">
-        <div class="about-heading">
-          <h2>Contact</h2>
-        </div>
-
+      <section id="about" class="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">About</h2>
         <p>
-          Email:
-          <a href="mailto:yeongho@kaist.ac.kr">yeongho@kaist.ac.kr</a>
+          I’m an M.S. student at <a href="https://gsai.kaist.ac.kr" target="_blank" rel="noopener noreferrer">KAIST AI</a> in Seoul,
+          advised by <a href="https://kijungs.github.io/" target="_blank" rel="noopener noreferrer">Prof. Kijung Shin</a>
+          in the <a href="https://sites.google.com/view/kaistdata/team?authuser=0" target="_blank" rel="noopener noreferrer">Data Mining Lab</a>.
+          I received a B.A. in Economics and a B.S. in Computer Science from Yonsei University.
+        </p>
+        <p>
+          My research focuses on <a href="#graph-mining">graph mining and machine learning</a>,
+          <a href="#distillation">dataset distillation for structured data</a>
+          and <a href="#multimodal">multimodal graph learning and reasoning</a>.
+          Currently, I am working on personalized agent systems.
         </p>
       </section>
     </div>
+
+    <section id="news" class="news-section section" aria-labelledby="news-heading">
+      <div class="wrap">
+        <h2 id="news-heading">News &amp; Updates</h2>
+        <div class="news-scroll" role="region" aria-labelledby="news-heading" tabindex="0">
+          <ul class="news-list" role="list">
+            <li class="news-item">
+              <time datetime="2026-12">Dec 2026</time>
+              <p>Our paper on <a href="#pub-C5">multimodal graph learning</a> was accepted at <strong>AAAI 2027</strong>!</p>
+            </li>
+            <li class="news-item">
+              <time datetime="2027-11">Nov 2027</time>
+              <p>Our paper on <a href="#pub-C6">graph core decomposition</a> was accepted at <strong>KDD 2027</strong>!</p>
+            </li>
+            <li class="news-item">
+              <time datetime="2026-10">Oct 2026</time>
+              <p>Our paper on <a href="#pub-C4">text-attributed graph dataset distillation</a> was accepted to <strong>Findings of EMNLP 2026</strong>!</p>
+            </li>
+            <li class="news-item">
+              <time datetime="2026-09">Sep 2026</time>
+              <p>Our survey of <a href="#pub-J1">centrality measures in hypergraphs</a> was published online in <strong>ACM Computing Surveys</strong>!</p>
+            </li>
+            <li class="news-item">
+              <time datetime="2026-07">Jul 2026</time>
+              <p>Our paper on <a href="#pub-C3">pre-deployment ad ranking with vision-language models</a> was selected for an oral presentation at <strong>ACL 2026 Industry Track</strong>!</p>
+            </li>
+            <li class="news-item">
+              <time datetime="2026-05">May 2026</time>
+              <p>Our paper on <a href="#pub-C2">spatio-temporal dataset distillation</a> was accepted at <strong>ICDE 2026</strong>!</p>
+            </li>
+            <li class="news-item">
+              <time datetime="2025-04">Apr 2025</time>
+              <p>Our paper on <a href="#pub-C1">distance-generalized graphlets</a> was accepted at <strong>WWW 2025</strong>!</p>
+            </li>
+            <li class="news-item">
+              <time datetime="2025-02">Feb 2025</time>
+              <p>I started my master’s at <a href="https://gsai.kaist.ac.kr" target="_blank" rel="noopener noreferrer">KAIST AI</a> in Prof. Kijung Shin’s Data Mining Lab.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" class="research-section section">
+      <div class="wrap">
+        <h2>Research interests</h2>
+        <div class="research-grid">
+          <article id="graph-mining" class="research-topic">
+            <h3>Graph Mining &amp; Learning</h3>
+            <p>Structural pattern mining, including core decomposition, and representation learning for graph data.</p>
+            <div class="paper-refs" role="group" aria-label="Related papers">
+              <a href="#pub-C5" aria-label="Publication C5">C5</a>
+              <a href="#pub-C1" aria-label="Publication C1">C1</a>
+              <a href="#pub-J1" aria-label="Publication J1">J1</a>
+            </div>
+          </article>
+          <article id="distillation" class="research-topic">
+            <h3>Dataset Distillation</h3>
+            <p>Developing effective and efficient dataset distillation frameworks for structured data.</p>
+            <div class="paper-refs" role="group" aria-label="Related papers">
+              <a href="#pub-C2" aria-label="Publication C2">C2</a>
+              <a href="#pub-C4" aria-label="Publication C4">C4</a>
+            </div>
+          </article>
+          <article id="multimodal" class="research-topic">
+            <h3>Multimodal Learning &amp; Reasoning</h3>
+            <p>Node classification on graphs with multimodal attributes and reasoning with vision-language models.</p>
+            <div class="paper-refs" role="group" aria-label="Related papers">
+              <a href="#pub-C5" aria-label="Publication C5">C5</a>
+              <a href="#pub-C3" aria-label="Publication C3">C3</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications" class="publications-section section">
+      <div class="wrap">
+        <div class="publication-heading">
+          <h2>Publications</h2>
+          <a class="section-link" href="https://scholar.google.com/citations?user=4h6r_rEAAAAJ&amp;hl=ko" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        </div>
+        <div class="pub-toolbar" hidden role="group" aria-label="Publication filters">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true" aria-controls="publication-list">All</button>
+          <button class="filter-btn" type="button" data-filter="conference" aria-pressed="false" aria-controls="publication-list">Conference</button>
+          <button class="filter-btn" type="button" data-filter="workshop" aria-pressed="false" aria-controls="publication-list">Workshop</button>
+          <button class="filter-btn" type="button" data-filter="journal" aria-pressed="false" aria-controls="publication-list">Journal</button>
+          <button class="filter-btn" type="button" data-filter="preprint" aria-pressed="false" aria-controls="publication-list">Preprint</button>
+        </div>
+        <p class="pub-legend">* Equal contribution (co-first authorship).</p>
+        <p id="publication-status" class="visually-hidden" role="status"></p>
+        <div id="publication-list"></div>
+        <noscript><p>View the publication list on <a href="https://scholar.google.com/citations?user=4h6r_rEAAAAJ&amp;hl=ko">Google Scholar</a>.</p></noscript>
+      </div>
+    </section>
+
+    <div class="wrap background-sections section">
+      <section id="education">
+        <h2>Education</h2>
+        <div class="timeline">
+          <article class="timeline-item">
+            <p class="timeline-date">Feb 2025 – Present</p>
+            <h3>M.S. in Artificial Intelligence</h3>
+            <p><a href="https://gsai.kaist.ac.kr" target="_blank" rel="noopener noreferrer">KAIST AI</a> · Seoul, Republic of Korea</p>
+          </article>
+          <article class="timeline-item">
+            <p class="timeline-date">Mar 2019 – Feb 2025</p>
+            <h3>B.A. in Economics and B.S. in Computer Science</h3>
+            <p>Yonsei University · Seoul, Republic of Korea</p>
+          </article>
+        </div>
+      </section>
+      <section id="experience">
+        <h2>Experience</h2>
+        <div class="timeline">
+          <article class="timeline-item">
+            <p class="timeline-date">Jan 2024 – Dec 2024</p>
+            <h3>Research Intern</h3>
+            <p><a href="https://sites.google.com/view/kaistdata/team?authuser=0" target="_blank" rel="noopener noreferrer">Data Mining Lab, KAIST AI</a> · Seoul, Republic of Korea</p>
+          </article>
+          <article class="timeline-item">
+            <p class="timeline-date">Mar 2023 – Sep 2023</p>
+            <h3>Medical Statistics Analyst</h3>
+            <p><a href="https://www.zarathu.com/" target="_blank" rel="noopener noreferrer">Zarathu Co., Ltd.</a> · Seoul, Republic of Korea</p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <section id="contact" class="contact-section">
+      <div class="wrap contact-layout">
+        <div>
+          <h2>Contact</h2>
+          <a class="contact-email" href="mailto:yeongho@kaist.ac.kr">yeongho@kaist.ac.kr</a>
+        </div>
+        <a class="section-link" href="https://www.linkedin.com/in/yeongho-kim-0b16a7314/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer container">
-    <span>© <span id="current-year"></span> Yeongho Kim.</span>
-    <span>Last updated: July 2026.</span>
+  <footer class="site-footer">
+    <div class="wrap footer-layout">
+      <span>© <span id="current-year">2026</span> Yeongho Kim</span>
+      <a href="#home">Back to top</a>
+    </div>
   </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>

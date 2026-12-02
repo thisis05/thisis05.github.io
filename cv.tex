@@ -1,0 +1,243 @@
+\documentclass[10pt,letterpaper]{article}
+
+% -------------------- Packages --------------------
+\usepackage[margin=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{array}
+\usepackage{fontawesome5}
+
+% -------------------- Style --------------------
+\definecolor{cvblue}{HTML}{2857A4}
+\definecolor{cvgray}{HTML}{4F5B6E}
+\definecolor{cvline}{HTML}{D9DEE8}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=cvblue,
+  linkcolor=cvblue,
+  pdfauthor={Yeongho Kim},
+  pdftitle={Yeongho Kim - Curriculum Vitae}
+}
+
+\pagestyle{empty}
+\sloppy
+\setstretch{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\titleformat{\section}
+  {\large\bfseries}
+  {}
+  {0pt}
+  {\MakeUppercase}
+  [\vspace{0.1em}\color{cvline}\titlerule]
+\titlespacing*{\section}{0pt}{1.25em}{0.75em}
+
+\newcommand{\cvname}[1]{{\LARGE\bfseries #1}\par}
+\newcommand{\contactlabel}[1]{\textbf{#1}}
+\newcommand{\contactsep}{\quad | \quad}
+\newcommand{\equalcontrib}{\textsuperscript{*}}
+\newcommand{\acceptancerate}[1]{{\normalfont\small (Acceptance rate:~\ensuremath{\approx}#1\%)}}
+
+\newcommand{\eduentry}[4]{%
+  \begin{tabularx}{\textwidth}{@{}X r@{}}
+    \textbf{#1} & {\small #2} \\
+    {\small #3} & {\small #4} \\
+  \end{tabularx}
+  \vspace{0.62em}
+}
+
+\newcommand{\expentry}[4]{%
+  \begin{tabularx}{\textwidth}{@{}X r@{}}
+    \textbf{#1} & {\small #2} \\
+    {\small #3} & {\small #4} \\
+  \end{tabularx}
+  \vspace{0.78em}
+}
+
+\newlist{publist}{description}{1}
+
+\setlist[publist]{
+  leftmargin=0.48in,
+  labelwidth=0.36in,
+  labelsep=0.12in,
+  align=left,
+  font=\bfseries,
+  itemsep=0.72em,
+  topsep=0.25em,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+\newcommand{\pubentry}[5]{%
+  \item[\textbf{[#1]}]
+  \begin{minipage}[t]{\linewidth}
+    \raggedright
+    \textbf{#2}\\[-0.05em]
+    #3\\[-0.05em]
+    \textbf{#4}\\[-0.05em]
+    #5
+  \end{minipage}
+}
+
+\newcommand{\pubentrynonote}[4]{%
+  \item[\textbf{[#1]}]
+  \begin{minipage}[t]{\linewidth}
+    \raggedright
+    \textbf{#2}\\[-0.05em]
+    #3\\[-0.05em]
+    \textbf{#4}
+  \end{minipage}
+}
+
+\begin{document}
+
+% -------------------- Header --------------------
+\begin{center}
+  \cvname{Yeongho Kim}
+  \vspace{0.35em}
+  {\small
+    \contactlabel{Phone:} +82-10-5471-4625\contactsep
+    \contactlabel{Email:} \href{mailto:yeongho@kaist.ac.kr}{yeongho@kaist.ac.kr}\contactsep
+    \contactlabel{Homepage:} \href{https://thisis05.github.io/}{thisis05.github.io}
+  }\\[-0.05em]
+\end{center}
+
+\begin{center}
+    \small
+    \href{https://scholar.google.com/citations?user=4h6r_rEAAAAJ}{
+        \faGraduationCap\ Google Scholar
+    }
+    \quad
+    \href{https://www.linkedin.com/in/yeongho-kim-0b16a7314/}{
+        \faLinkedin\ LinkedIn
+    }
+    \quad
+    \href{https://github.com/thisis05}{
+        \faGithub\ GitHub
+    }
+\end{center}
+
+\vspace{0.3em}
+
+% -------------------- Research Summary --------------------
+\section{Research Interests}
+
+\begin{itemize}[leftmargin=1.2em, itemsep=0.25em, topsep=0.2em]
+    \item \textbf{Graph Mining / Learning}\\
+    Structural pattern mining, including core decomposition, and representation learning for graph data.
+
+    \item \textbf{Dataset Distillation}\\
+    Developing effective and efficient dataset distillation frameworks for structured data.
+
+    \item \textbf{Multimodal Learning / Reasoning} \\
+    Node classification on graphs with multimodal attributes and reasoning with vision-language models.
+
+    \item \textbf{GraphRAG} \\
+    Developing effective GraphRAG construction and retrieval methods.
+
+    \item \textbf{Personalized Agent Memory Systems}\\
+    Designing memory systems that help AI agents use context from past interactions and adapt to user preferences.
+\end{itemize}
+
+% -------------------- Education --------------------
+\section{Education}
+\eduentry
+  {Korea Advanced Institute of Science and Technology (KAIST)}{Seoul, Republic of Korea}
+  {M.S. in Artificial Intelligence, Advisor: Prof. Kijung Shin}{Feb. 2025 -- Present}
+
+\eduentry
+  {Yonsei University}{Seoul, Republic of Korea}
+  {B.A. in Economics and B.S. in Computer Science}{Mar. 2019 -- Feb. 2025}
+
+% -------------------- Publications --------------------
+\section{Publications}
+
+{\small \equalcontrib{} Equal contribution (co-first authorship).}\par
+
+\begin{publist}
+
+% Approximate KDD 2027 rate supplied by the CV author.
+\pubentrynonote
+  {C6}
+  {Distance-Decaying Core Decomposition}
+  {Fanchen Bu, Atsushi Miyauchi, \textbf{Yeongho Kim}, Jaewan Chun, Kijung Shin, and Francesco Bonchi}
+  {KDD 2027 \acceptancerate{18}}
+
+% Rounded AAAI 2027 rate supplied by the CV author.
+\pubentrynonote
+  {C5}
+  {Modality-aware Selective Aggregation for Node Classification on Multimodal-attributed Graphs}
+  {\textbf{Yeongho Kim}, Soo Yong Lee, Shinhwan Kang, Sojeong Kim, Buru Chang, and Kijung Shin}
+  {AAAI 2027 \acceptancerate{13}}
+
+% Rounded combined rate requested by the CV author, based on the initial Main (15.4%) and Findings (14.3%) figures.
+\pubentrynonote
+  {C4}
+  {TaLK: Text-attributed Graph Dataset Distillation via Coupling Language Model with Graph-Aware Kernel}
+  {\textbf{Yeongho Kim}, Yeonje Choi, and Kijung Shin}
+  {EMNLP 2026 Findings \acceptancerate{30}}
+
+\pubentrynonote
+  {J1}
+  {A Survey on Centrality and Importance Measures in Hypergraphs: Categorization and Empirical Insights}
+  {Jaewan Chun\equalcontrib, Fanchen Bu\equalcontrib, \textbf{Yeongho Kim}, Atsushi Miyauchi, Francesco Bonchi, and Kijung Shin}
+  {ACM Computing Surveys (SCI(E) Journal, 2026)}
+
+% ACL 2026 Industry Track chairs (153 / 532):
+% https://aclanthology.org/2026.acl-industry.0.pdf#page=5
+\pubentry
+  {C3}
+  {Pre-Deployment Advertisement Ranking under Data Scarcity via Context-Aware Criteria Generation with VLMs}
+  {Kyungho Kim\equalcontrib, Yeonje Choi\equalcontrib, Gyurim Hwang, Sejin Chung, Hongseok Lee, Myeong Ho Song, \textbf{Yeongho Kim}, Sunwoo Kim, Jongha Lee, Juyeon Kim, and Kijung Shin}
+  {ACL 2026 Industry Track \acceptancerate{29}}
+  {\textit{\textbf{Selected for oral presentation.}} A preliminary version appeared at [W1].}
+
+\pubentrynonote
+  {W1}
+  {Context-Aware Criteria Generation with VLMs for Advertisement Ranking under Data Scarcity}
+  {Kyungho Kim\equalcontrib, Yeonje Choi\equalcontrib, Gyurim Hwang, Sejin Chung, Hongseok Lee, Myeong Ho Song, \textbf{Yeongho Kim}, Sunwoo Kim, Jongha Lee, Juyeon Kim, and Kijung Shin}
+  {ICLR 2026 DATA-FM Workshop}
+
+% ICDE 2026 research papers (261 / 1,175), reported by ICDE author Patrick P. C. Lee:
+% https://www.cse.cuhk.edu.hk/~pclee/www/pubs_topics.html
+% https://icde2026.github.io/accepted-papers
+\pubentrynonote
+  {C2}
+  {Effective Dataset Distillation for Spatio-Temporal Forecasting with Bi-dimensional Compression}
+  {Taehyung Kwon\equalcontrib, Yeonje Choi\equalcontrib, \textbf{Yeongho Kim}, and Kijung Shin}
+  {ICDE 2026 \acceptancerate{22}}
+
+% WWW 2025 research track chairs (409 / 2,062):
+% https://archives.iw3c2.org/www2025/www2025-proceedings.pdf#page=5
+\pubentrynonote
+  {C1}
+  {Beyond Neighbors: Distance-Generalized Graphlets for Enhanced Graph Characterization}
+  {\textbf{Yeongho Kim}, Yuyeong Kim, Geon Lee, and Kijung Shin}
+  {WWW 2025 \acceptancerate{20}}
+
+\end{publist}
+
+% -------------------- Experience --------------------
+\section{Experience}
+\expentry
+  {Data Mining Lab, KAIST AI}{Seoul, Republic of Korea}
+  {Research Intern, Advisor: Prof. Kijung Shin}{Jan. 2024 -- Dec. 2024}
+
+\expentry
+  {Zarathu Co., Ltd.}{Seoul, Republic of Korea}
+  {Medical Statistics Analyst}{Mar. 2023 -- Sep. 2023}
+
+\vfill
+{\small Last updated: December 2026}
+
+\end{document}

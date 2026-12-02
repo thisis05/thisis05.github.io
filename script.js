@@ -1,5 +1,23 @@
 const publications = [
   {
+    year: 2027,
+    type: "conference",
+    title: "Distance-Decaying Core Decomposition",
+    authors: ["Fanchen Bu", "Atsushi Miyauchi", "Yeongho Kim", "Jaewan Chun", "Kijung Shin", "Francesco Bonchi"],
+    venue: "KDD 2027",
+    keywords: ["Graph Mining", "Core Decomposition"],
+    links: [{ label: "Paper" }, { label: "Code" }]
+  },
+  {
+    year: 2027,
+    type: "conference",
+    title: "Modality-aware Selective Aggregation for Node Classification on Multimodal-attributed Graphs",
+    authors: ["Yeongho Kim", "Soo Yong Lee", "Shinhwan Kang", "Sojeong Kim", "Buru Chang", "Kijung Shin"],
+    venue: "AAAI 2027",
+    keywords: ["Multimodal Graph Learning", "Node Classification"],
+    links: [{ label: "Paper" }, { label: "Code" }]
+  },
+  {
     year: 2026,
     type: "conference",
     typeLabel: "Conference",
@@ -21,7 +39,7 @@ const publications = [
     type: "journal",
     typeLabel: "Journal",
     title: "A Survey on Centrality and Importance Measures in Hypergraphs: Categorization and Empirical Insights",
-    authors: ["Jaewan Chun", "Fanchen Bu", "Yeongho Kim", "Atsushi Miyauchi", "Francesco Bonchi", "Kijung Shin"],
+    authors: ["Jaewan Chun*", "Fanchen Bu*", "Yeongho Kim", "Atsushi Miyauchi", "Francesco Bonchi", "Kijung Shin"],
     venue: "ACM Computing Surveys (SCI(E) Journal, 2026)",
     keywords: ["Hypergraph Mining"],
     links: [
@@ -66,8 +84,8 @@ const publications = [
     typeLabel: "Workshop",
     title: "Context-Aware Criteria Generation with VLMs for Advertisement Ranking under Data Scarcity",
     authors: [
-      "Kyungho Kim",
-      "Yeonje Choi",
+      "Kyungho Kim*",
+      "Yeonje Choi*",
       "Gyurim Hwang",
       "Sejin Chung",
       "Hongseok Lee",
@@ -125,9 +143,14 @@ const escapeHTML = (value) =>
 const escapeAttribute = (value) => escapeHTML(value).replace(/`/g, "&#096;");
 
 const formatAuthors = (authors) => authors
-  .map((author) => {
-    const safeAuthor = escapeHTML(author);
-    return safeAuthor.replace(/Yeongho Kim/g, '<strong class="me">Yeongho Kim</strong>');
+  .map((name) => {
+    const equalContribution = name.endsWith("*");
+    const bareName = equalContribution ? name.slice(0, -1) : name;
+    const label = escapeHTML(bareName);
+    const displayName = bareName === "Yeongho Kim" ? `<strong class="me">${label}</strong>` : label;
+    return equalContribution
+      ? `${displayName}<sup title="Equal contribution">*</sup>`
+      : displayName;
   })
   .join(", ");
 
@@ -139,10 +162,6 @@ const formatNote = (note) => {
   }
 
   return note.map((part) => {
-    if (part.break) {
-      return "<br>";
-    }
-
     if (part.ref) {
       return `<a class="note-ref" href="#pub-${escapeAttribute(part.ref)}">${escapeHTML(part.ref)}</a>`;
     }
@@ -189,131 +208,126 @@ const getNumberedPublications = () => {
   return numberedReversed.reverse();
 };
 
+const numberedPublications = getNumberedPublications();
+const publicationList = document.getElementById("publication-list");
+const publicationStatus = document.getElementById("publication-status");
+const filterButtons = [...document.querySelectorAll(".filter-btn")];
+
+const renderPublicationLink = ({ label, url }) => {
+  if (!url) {
+    return `<button class="pub-link" type="button" disabled title="Not yet public" aria-label="${escapeAttribute(label)} (not yet public)">${escapeHTML(label)}</button>`;
+  }
+
+  return `<a class="pub-link" href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)}</a>`;
+};
+
+const renderPublication = (publication) => `
+  <article class="pub-card" id="pub-${escapeAttribute(publication.pubNumber)}">
+    <div class="pub-meta">
+      <span class="pub-title-number">[${escapeHTML(publication.pubNumber)}]</span>
+      <span class="pub-venue">${escapeHTML(publication.venue)}</span>
+    </div>
+    <h4 class="pub-title">${escapeHTML(publication.title)}</h4>
+    <p class="pub-authors">${formatAuthors(publication.authors)}</p>
+    ${publication.note ? `<p class="pub-note">${formatNote(publication.note)}</p>` : ""}
+    ${publication.keywords?.length ? `
+      <p class="pub-keywords">
+        ${publication.keywords.map((keyword) => `<span class="pub-keyword">${escapeHTML(keyword)}</span>`).join("")}
+      </p>` : ""}
+    ${publication.links?.length ? `
+      <div class="pub-links">
+        ${publication.links.map(renderPublicationLink).join("")}
+      </div>` : ""}
+  </article>
+`;
+
 const renderPublications = (filter = "all") => {
-  const container = document.getElementById("publication-list");
-  if (!container) return;
-
-  const numberedPublications = getNumberedPublications();
-
   const visiblePublications = numberedPublications.filter((publication) =>
     filter === "all" || publication.type === filter
   );
 
-  const groupedByYear = visiblePublications.reduce((groups, publication) => {
-    const year = publication.year;
-    if (!groups[year]) groups[year] = [];
-    groups[year].push(publication);
-    return groups;
-  }, {});
+  const groupedByYear = new Map();
+  for (const publication of visiblePublications) {
+    if (!groupedByYear.has(publication.year)) groupedByYear.set(publication.year, []);
+    groupedByYear.get(publication.year).push(publication);
+  }
 
-  const html = Object.keys(groupedByYear)
-    .sort((a, b) => Number(b) - Number(a))
-    .map((year) => `
-      <div class="pub-year">${escapeHTML(year)}</div>
-
-      ${groupedByYear[year].map((publication) => `
-        <article class="pub-card" id="pub-${escapeAttribute(publication.pubNumber)}">
-          <div class="pub-keywords pub-keywords-top">
-            ${(publication.keywords || []).map((keyword) => `
-              <span class="pub-keyword">${escapeHTML(keyword)}</span>
-            `).join("")}
-          </div>
-
-          <h3 class="pub-title">
-            <span class="pub-title-number">[${escapeHTML(publication.pubNumber)}]</span>
-            ${escapeHTML(publication.title)}
-          </h3>
-
-          <p class="pub-authors">${formatAuthors(publication.authors)}</p>
-          <p class="pub-venue">${escapeHTML(publication.venue)}</p>
-
-          ${publication.note ? `<p class="pub-note">${formatNote(publication.note)}</p>` : ""}
-
-          <div class="pub-links">
-            ${publication.links.map((link) => `
-              <a class="pub-link" href="${escapeAttribute(link.url)}" target="_blank" rel="noopener noreferrer">
-                ${escapeHTML(link.label)}
-              </a>
-            `).join("")}
-          </div>
-        </article>
-      `).join("")}
+  const html = [...groupedByYear.entries()]
+    .sort(([firstYear], [secondYear]) => secondYear - firstYear)
+    .map(([year, papers]) => `
+      <div class="pub-year-group">
+        <h3 class="pub-year">${escapeHTML(year)}</h3>
+        <div class="pub-year-content">
+          ${papers.map(renderPublication).join("")}
+        </div>
+      </div>
     `)
     .join("");
 
-  container.innerHTML = html || '<p class="pub-note">No publications found for this filter.</p>';
+  publicationList.innerHTML = html || '<p class="pub-empty">No publications found for this filter.</p>';
+  const count = visiblePublications.length;
+  publicationStatus.textContent = `Showing ${count} publication${count === 1 ? "" : "s"}.`;
+};
+
+const selectFilter = (filter) => {
+  filterButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
+  });
+  renderPublications(filter);
+};
+
+const revealPublication = (hash) => {
+  const id = hash.slice(1);
+  if (!numberedPublications.some((publication) => id === `pub-${publication.pubNumber}`)) return null;
+
+  if (!document.getElementById(id)) selectFilter("all");
+  return document.getElementById(id);
 };
 
 const setupPublicationFilters = () => {
-  document.querySelectorAll(".filter-btn").forEach((button) => {
-    button.addEventListener("click", () => {
-      document.querySelectorAll(".filter-btn").forEach((item) => item.classList.remove("active"));
-      button.classList.add("active");
-      renderPublications(button.dataset.filter);
-    });
+  document.querySelector(".pub-toolbar").hidden = false;
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => selectFilter(button.dataset.filter));
   });
-};
 
-const setupPdfDownload = () => {
-  const button = document.getElementById("download-page-pdf");
-  if (!button) return;
+  // A research link may point to a paper outside the active filter.
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#pub-"]');
+    if (link) revealPublication(link.hash);
+  });
 
-  button.addEventListener("click", () => {
-    const originalTitle = document.title;
-    document.title = "Yeongho_Kim_CV";
-    window.print();
-    document.title = originalTitle;
+  window.addEventListener("hashchange", () => {
+    if (!document.getElementById(window.location.hash.slice(1))) {
+      revealPublication(window.location.hash)?.scrollIntoView();
+    }
   });
 };
 
 const setupMobileMenu = () => {
-  const menuToggle = document.querySelector(".menu-toggle");
-  const navLinks = document.querySelectorAll(".nav-links a");
+  const toggle = document.querySelector(".menu-toggle");
+  const links = document.getElementById("nav-links");
+  const closeMenu = () => toggle.setAttribute("aria-expanded", "false");
 
-  menuToggle?.addEventListener("click", () => {
-    const isOpen = document.body.classList.toggle("menu-open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!isOpen));
   });
 
-  navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      document.body.classList.remove("menu-open");
-      menuToggle?.setAttribute("aria-expanded", "false");
-    });
+  links.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      toggle.focus();
+    }
   });
 };
 
-const setupActiveNav = () => {
-  const sections = [...document.querySelectorAll("section[id]")];
-  const navLinks = [...document.querySelectorAll(".nav-links a")];
+renderPublications();
+setupPublicationFilters();
+setupMobileMenu();
+document.getElementById("current-year").textContent = new Date().getFullYear();
 
-  if (!sections.length || !navLinks.length) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-
-      const id = entry.target.getAttribute("id");
-
-      navLinks.forEach((link) => {
-        link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
-      });
-    });
-  }, { rootMargin: "-30% 0px -60% 0px", threshold: 0.1 });
-
-  sections.forEach((section) => observer.observe(section));
-};
-
-const setupCurrentYear = () => {
-  const currentYear = document.getElementById("current-year");
-  if (currentYear) currentYear.textContent = new Date().getFullYear();
-};
-
-document.addEventListener("DOMContentLoaded", () => {
-  setupMobileMenu();
-  setupPublicationFilters();
-  setupPdfDownload();
-  setupActiveNav();
-  setupCurrentYear();
-  renderPublications();
-});
+const initialPaper = revealPublication(window.location.hash);
+if (initialPaper) requestAnimationFrame(() => initialPaper.scrollIntoView({ behavior: "instant" }));
