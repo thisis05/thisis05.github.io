@@ -14,7 +14,7 @@ const publications = [
     title: "Modality-aware Selective Aggregation for Node Classification on Multimodal-attributed Graphs",
     authors: ["Yeongho Kim", "Soo Yong Lee", "Shinhwan Kang", "Sojeong Kim", "Buru Chang", "Kijung Shin"],
     venue: "AAAI 2027",
-    keywords: ["Multimodal Graph Learning", "Node Classification"],
+    keywords: ["Multimodal Graph Learning"],
     links: [{ label: "Paper" }, { label: "Code" }]
   },
   {
