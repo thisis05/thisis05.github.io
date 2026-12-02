@@ -142,8 +142,10 @@ const escapeHTML = (value) =>
 
 const escapeAttribute = (value) => escapeHTML(value).replace(/`/g, "&#096;");
 
-const formatAuthors = (authors) => authors
-  .map((name) => {
+const authorListFormat = new Intl.ListFormat("en-US", { style: "long", type: "conjunction" });
+
+const formatAuthors = (authors) => authorListFormat.format(
+  authors.map((name) => {
     const equalContribution = name.endsWith("*");
     const bareName = equalContribution ? name.slice(0, -1) : name;
     const label = escapeHTML(bareName);
@@ -152,7 +154,7 @@ const formatAuthors = (authors) => authors
       ? `${displayName}<sup title="Equal contribution">*</sup>`
       : displayName;
   })
-  .join(", ");
+);
 
 const formatNote = (note) => {
   if (!note) return "";
